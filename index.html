@@ -14,6 +14,7 @@
 <title>Thomas Nguyen</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="terminal.css">
 </head>
 <body>
 
@@ -32,6 +33,38 @@
     <a href="Resume.pdf" target="_blank" class="btn btn-primary nav-resume">Resume</a>
   </div>
 </nav>
+
+<!-- INTERACTIVE TERMINAL LANDING -->
+<section id="terminal-landing" aria-label="Interactive terminal introduction">
+  <div class="terminal-landing-wrap">
+    <p class="terminal-eyebrow">Welcome // Thomas Nguyen</p>
+    <div class="terminal-window">
+      <div class="terminal-bar" aria-hidden="true">
+        <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+        <span class="terminal-bar-title">thomas@portfolio — terminal</span>
+      </div>
+      <div class="terminal-screen" role="region" aria-label="Terminal output" tabindex="0">
+        <p class="terminal-intro">I'm Thomas Nguyen.</p>
+        <p class="terminal-secondary">Computer Science · Research · Cybersecurity<br>Welcome to my interactive portfolio. Type "help" to get started.</p>
+        <div id="terminal-log" aria-live="polite"></div>
+        <form id="terminal-form" class="terminal-command-line" autocomplete="off">
+          <label class="terminal-prompt" for="terminal-input">thomas@portfolio:<span>~$</span></label>
+          <input class="terminal-input" id="terminal-input" aria-label="Terminal command" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="enter a command...">
+        </form>
+      </div>
+    </div>
+    <div class="terminal-quick-commands" aria-label="Suggested commands">
+      <button type="button" data-terminal-command="help">help</button>
+      <button type="button" data-terminal-command="about">about</button>
+      <button type="button" data-terminal-command="projects">projects</button>
+      <button type="button" data-terminal-command="skills">skills</button>
+      <button type="button" data-terminal-command="resume">resume</button>
+    </div>
+    <p class="terminal-hint">Type a command or choose a shortcut. You can also scroll to explore.</p>
+    <div class="terminal-explore"><a href="#home">Explore Portfolio <span aria-hidden="true">↓</span></a></div>
+  </div>
+</section>
+<!-- END TERMINAL LANDING -->
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -357,5 +390,6 @@
 </footer>
 
 <script src="script.js" defer></script>
+<script src="terminal.js" defer></script>
 </body>
 </html>

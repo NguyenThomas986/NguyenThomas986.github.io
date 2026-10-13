@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // Apply saved theme before paint to avoid a flash. Defaults to dark.
+  (function(){ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){} })();
+</script>
+<title>Thomas Nguyen</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" id="search-btn" aria-label="Search sections" title="Search (Ctrl/Cmd + K)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    <button class="nav-icon-btn" id="theme-btn" aria-label="Toggle dark mode"></button>
+    <a href="Resume.pdf" target="_blank" class="btn btn-primary nav-resume">Resume</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-grid-glow"></div>
+
+  <div class="avail-badge fade-in">
+    <span class="avail-dot"></span>
+    Available for opportunities
+  </div>
+
+  <h1 class="hero-title fade-in delay-1" id="hero-title-typewriter">Thomas Nguyen</h1>
+
+  <p class="hero-desc fade-in delay-3" id="hero-typewriter">CS student at Washington State University building games, web tools, and robotics systems. Interested in game development, full-stack web, and applied AI.</p>
+
+  <div class="hero-cta fade-in delay-4">
+    <a href="#projects" class="btn btn-primary">View projects →</a>
+    <a href="#contact" class="btn btn-ghost">Get in touch</a>
+  </div>
+
+  <div class="hero-stats fade-in delay-5">
+    <div>
+      <div class="stat-num">2028</div>
+      <div class="stat-label">Graduation</div>
+    </div>
+  </div>
+</section>
+
+<!-- GITHUB CONTRIBUTION GRAPH -->
+<div class="gh-section" id="gh-strip">
+  <div class="gh-header">
+    <div class="gh-title">
+      <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      NguyenThomas986's contributions
+    </div>
+    <div class="gh-summary"><strong id="gh-total"></strong> contributions in the last year</div>
+  </div>
+  <div class="gh-scroll-wrap">
+    <div class="gh-inner">
+      <div class="gh-month-labels" id="gh-month-labels"></div>
+      <div class="gh-graph-row">
+        <div class="gh-day-labels">
+          <div class="gh-day-label"></div>
+          <div class="gh-day-label">Mon</div>
+          <div class="gh-day-label"></div>
+          <div class="gh-day-label">Wed</div>
+          <div class="gh-day-label"></div>
+          <div class="gh-day-label">Fri</div>
+          <div class="gh-day-label"></div>
+        </div>
+        <div class="gh-graph-wrap" id="gh-graph"></div>
+      </div>
+    </div>
+  </div>
+  <div class="gh-footer">
+    <span>less</span>
+    <div class="gh-legend">
+      <div class="gh-legend-cell" style="background:#e8ede9"></div>
+      <div class="gh-legend-cell" style="background:#9fc9a9"></div>
+      <div class="gh-legend-cell" style="background:#5aaa72"></div>
+      <div class="gh-legend-cell" style="background:#2d7a47"></div>
+      <div class="gh-legend-cell" style="background:#1a5c33"></div>
+    </div>
+    <span>more</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — about</div>
+  <h2>Who I am</h2>
+
+  <div class="about-grid">
+    <div class="about-photo-col">
+      <div class="photo-frame">
+        <img src="photo.jpg" alt="Thomas Nguyen">
+      </div>
+    </div>
+
+<div class="about-text">
+  <p>I build web apps, robotics, real-time data tools, and AI applications.</p>
+  <p>I care about writing code that's practical and ships. Currently seeking internships and part-time engineering roles.</p>
+  <p>Outside of class, I'm at the gym, playing video games, or learning up a new skill to use at my next project.</p>
+</div>
+
+    <div class="about-skills">
+      <div class="skills-group">
+        <div class="skills-group-label">Languages</div>
+        <div class="skill-tags">
+          <span class="tag">C++</span>
+          <span class="tag">Python</span>
+          <span class="tag">C#</span>
+          <span class="tag">Rust</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <div class="skills-group-label">Frameworks & Libraries</div>
+        <div class="skill-tags">
+          <span class="tag">React</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Pandas</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <div class="skills-group-label">Game Dev</div>
+        <div class="skill-tags">
+          <span class="tag">Unity</span>
+          <span class="tag">SFML</span>
+          <span class="tag">Godot</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <div class="skills-group-label">Tools & Platforms</div>
+        <div class="skill-tags">
+          <span class="tag">Git / GitHub</span>
+          <span class="tag">WSL</span>
+          <span class="tag">SolidWorks</span>
+          <span class="tag">LLM API</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">02 — projects</div>
+  <h2>Projects</h2>
+
+ <div class="project-item">
+  <div class="project-row">
+    <div class="project-title">AI-learning-management-system</div>
+
+    <div class="project-links">
+      <a href="https://github.com/WSU-CPTS322-SP26/AI-learning-management-system" target="_blank" class="project-link" aria-label="GitHub repository">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+
+      <span class="project-status">Completed</span>
+    </div>
+  </div>
+
+  <div class="project-date">Spring 2026 &nbsp;·&nbsp; CptS 322 Team Project</div>
+
+  <div class="project-stack">
+    <span class="stack-chip">PostgreSQL</span>
+    <span class="stack-chip">FastAPI</span>
+    <span class="stack-chip">Node.js</span>
+    <span class="stack-chip">TypeScript</span>
+    <span class="stack-chip">Gemini API</span>
+    <span class="stack-chip">CI / GitHub Actions</span>
+  </div>
+
+  <p class="project-desc">
+    AI-integrated LMS built with 2 teammates over 3 Agile sprints. Includes a
+    <strong>Gemini-powered chatbot</strong> with academic-integrity safeguards,
+    role-based dashboards (student/instructor/admin), JWT + TOTP 2FA authentication,
+    course join codes, and admin CSV roster upload for auto-enrollment.
+    CI/CD via GitHub Actions.
+  </p>
+</div>
+
+<div class="project-item">
+  <div class="project-row">
+    <div class="project-title">PostScript Interpreter</div>
+    <div class="project-links">
+      <a href="https://github.com/NguyenThomas986/PostScript-Interpreter" target="_blank" class="project-link" aria-label="GitHub repository">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+      <span class="project-status">Completed</span>
+    </div>
+  </div>
+  <div class="project-date">Spring 2026 &nbsp;·&nbsp; CptS 355 Independent Project</div>
+  <div class="project-stack">
+    <span class="stack-chip">Rust</span>
+    <span class="stack-chip">Cargo</span>
+    <span class="stack-chip">Parser Design</span>
+    <span class="stack-chip">CI / GitHub Actions</span>
+      <span class="stack-chip">80%+ Coverage</span>
+  </div>
+  <p class="project-desc">
+    Built a from-scratch <strong>PostScript interpreter in Rust</strong> supporting both
+    <strong>dynamic and lexical scoping</strong>. Implemented a tokenizer, stack-based
+    evaluator, dictionary stack for variable resolution, and core PostScript operators.
+    Achieved <strong>80%+ test code coverage</strong> with CI running on every push via
+    GitHub Actions. A solid exercise in language semantics, scoping rules, and writing
+    safe, idiomatic Rust without leaning on external parser libraries.
+  </p>
+</div>
+
+    <div class="project-item">
+      <div class="project-row">
+        <div class="project-title">Spreadsheet Application</div>
+<div class="project-links">
+  <a href="https://github.com/NguyenThomas986/Spreadsheet" target="_blank" class="project-link" aria-label="GitHub repository">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+    </svg>
+  </a>
+  <span class="project-status">Completed</span>
+</div>
+      </div>
+      <div class="project-date">Spring 2026 &nbsp;·&nbsp; CPTS 321 Independent Project</div>
+      <div class="project-stack">
+        <span class="stack-chip">C#</span>
+        <span class="stack-chip">.NET 10</span>
+        <span class="stack-chip">WinForms</span>
+        <span class="stack-chip">NUnit</span>
+        <span class="stack-chip">XML</span>
+      </div>
+      <p class="project-desc">Built a from-scratch spreadsheet in C# (WinForms, .NET 10) for CPT_S 321 using <strong>expression trees</strong> and the Shunting-yard algorithm. Built a reactive cell dependency graph with circular reference detection and automatic re-evaluation on change. Applied the <strong>Command design pattern</strong> for multi-level undo/redo; added XML save/load and NUnit test coverage.</p>
+    </div>
+
+    <div class="project-item">
+      <div class="project-row">
+        <div class="project-title">Cascade Crust — Website & Catering System</div>
+        <div class="project-links">
+          <span class="project-status">Ongoing</span>
+        </div>
+      </div>
+      <div class="project-date">January 2026 — Present &nbsp;·&nbsp; Freelance</div>
+      <div class="project-stack">
+        <span class="stack-chip">Web</span>
+        <span class="stack-chip">FTP</span>
+        <span class="stack-chip">Excel</span>
+      </div>
+      <p class="project-desc">Redesigning and modernizing a food truck catering website serving the Yakima Valley. Migrating the live site via FTP during active wedding booking season. Building a <strong>3-stage catering request workflow</strong>: intake form → scoped proposal → event game plan, shareable with clients via Excel.</p>
+    </div>
+
+    <div class="project-item">
+      <div class="project-row">
+        <div class="project-title">Personal Portfolio Website</div>
+        <div class="project-links">
+          <span class="project-status">Ongoing</span>
+        </div>
+      </div>
+      <div class="project-date">January 2026 — Present &nbsp;·&nbsp; Independent Project</div>
+      <div class="project-stack">
+        <span class="stack-chip">HTML</span>
+        <span class="stack-chip">CSS</span>
+        <span class="stack-chip">JavaScript</span>
+      </div>
+      <p class="project-desc">Designing and developing this portfolio site to showcase software and engineering projects. Implemented a <strong>clean, responsive layout</strong> with project highlights, technical skills, and contact information.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">03 — contact</div>
+  <h2>Let's talk</h2>
+
+  <div class="contact-inner">
+    <p>I'm looking for internships and part-time engineering roles. Whether you have an opportunity in mind or just want to talk about game dev, robotics, or web — my inbox is open.</p>
+
+    <div class="contact-links">
+      <a href="mailto:nguyenthomas986@gmail.com" class="contact-row">
+        <div class="contact-row-left">
+          <span class="contact-type">Email</span>
+          <span class="contact-value">nguyenthomas986@gmail.com</span>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="https://github.com/NguyenThomas986" target="_blank" class="contact-row">
+        <div class="contact-row-left">
+          <span class="contact-type">GitHub</span>
+          <span class="contact-value">github.com/NguyenThomas986</span>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="https://linkedin.com/in/thomasmnguyen" target="_blank" class="contact-row">
+        <div class="contact-row-left">
+          <span class="contact-type">LinkedIn</span>
+          <span class="contact-value">linkedin.com/in/thomasmnguyen</span>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="Resume.pdf" target="_blank" class="contact-row">
+        <div class="contact-row-left">
+          <span class="contact-type">Resume</span>
+          <span class="contact-value">Resume.pdf</span>
+        </div>
+        <span class="contact-arrow">↓</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Thomas Nguyen</span>
+
+  <div class="dock" aria-label="Social links">
+    <a class="dock-item" href="https://github.com/NguyenThomas986" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+      </svg>
+      <span class="dock-tip">GitHub</span>
+    </a>
+    <a class="dock-item" href="https://linkedin.com/in/thomasmnguyen" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      </svg>
+      <span class="dock-tip">LinkedIn</span>
+    </a>
+    <a class="dock-item" href="mailto:nguyenthomas986@gmail.com" aria-label="Email">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>
+      </svg>
+      <span class="dock-tip">Email</span>
+    </a>
+  </div>
+
+  <span>Pasco, WA</span>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
