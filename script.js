@@ -213,10 +213,14 @@
 (function() {
   const sections = [
     { name: 'Home', hint: 'top', id: 'home' },
-    { name: 'About', hint: 'section 01', id: 'about' },
+    { name: 'About', hint: 'education', id: 'about' },
+    { name: 'Professional experience', hint: 'Duttke Lab, CySER', id: 'experience' },
+    { name: 'Certifications', hint: 'Security+', id: 'certifications' },
+    { name: 'HOMERun', hint: 'bioinformatics research', id: 'homerun' },
+    { name: 'Technical skills', hint: 'toolkit', id: 'skills' },
     { name: 'GitHub activity', hint: 'contributions', id: 'gh-strip' },
-    { name: 'Projects', hint: 'section 02', id: 'projects' },
-    { name: 'Contact', hint: 'section 03', id: 'contact' },
+    { name: 'Projects', hint: 'project list', id: 'projects' },
+    { name: 'Contact', hint: 'get in touch', id: 'contact' },
     { name: 'Resume', hint: 'opens pdf', href: 'Resume.pdf' }
   ];
 
@@ -280,7 +284,7 @@
     const el = document.getElementById(it.id);
 
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView();
     }
   }
 
@@ -340,113 +344,38 @@
 })();
 
 
-/* ============================================================
-   GLITCH TYPEWRITER (hero title, then paragraph)
-   ============================================================ */
-(function() {
-  const els = [
-    document.getElementById('hero-title-typewriter'),
-    document.getElementById('hero-typewriter')
-  ].filter(Boolean);
+// Reveal content once, keeping the page visible when motion or observation is unavailable.
+(() => {
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  if (!els.length) return;
+  const groups = [
+    '#home > :is(.avail-badge, .hero-title, .hero-desc, .hero-cta, .hero-stats)',
+    'main section > h2',
+    '.about-grid .photo-frame, .about-text > p',
+    '.experience-entry',
+    '.credential',
+    '.project-item',
+    '.skills-group',
+    '.contact-inner > *'
+  ];
 
-  const lines = els.map(el => ({
-    el,
-    text: el.textContent.replace(/\s+/g, ' ').trim()
-  }));
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    lines.forEach(l => {
-      l.el.textContent = l.text;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add('is-revealed');
+      observer.unobserve(target);
     });
-    return;
-  }
-
-  const GLITCH = '!<>-_\\/[]{}=+*^?#$%&@~';
-  const SCRAMBLE_LEN = 3;
-  const MIN_DELAY = 34;
-  const MAX_DELAY = 92;
-  const START_PAUSE = 400;
-  const LINE_PAUSE = 500;
-
-  function esc(s) {
-    return s
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-  }
-
-  function randGlitch(n) {
-    let out = '';
-
-    for (let i = 0; i < n; i++) {
-      out += GLITCH[Math.floor(Math.random() * GLITCH.length)];
-    }
-
-    return out;
-  }
-
-  lines.forEach(l => {
-    l.el.textContent = '';
-    l.el.setAttribute('aria-label', l.text);
   });
 
-  function typeLine(line, isLast, done) {
-    const textSpan = document.createElement('span');
-    const caret = document.createElement('span');
-
-    caret.className = 'typewriter-caret';
-    caret.setAttribute('aria-hidden', 'true');
-
-    line.el.appendChild(textSpan);
-    line.el.appendChild(caret);
-
-    let i = 0;
-
-    (function step() {
-      const settled = line.text.slice(0, i);
-      const remaining = line.text.length - i;
-      const scrambleLen = Math.min(SCRAMBLE_LEN, remaining);
-      const scramble = scrambleLen ? randGlitch(scrambleLen) : '';
-
-      textSpan.innerHTML = esc(settled) +
-        (scramble
-          ? '<span class="glitch-char">' + esc(scramble) + '</span>'
-          : '');
-
-      if (i >= line.text.length) {
-        if (!isLast) caret.remove();
-        done();
-        return;
-      }
-
-      i++;
-
-      setTimeout(
-        step,
-        MIN_DELAY + Math.random() * (MAX_DELAY - MIN_DELAY)
-      );
-    })();
-  }
-
-  let idx = 0;
-
-  function next() {
-    if (idx >= lines.length) return;
-
-    const line = lines[idx];
-    const isLast = idx === lines.length - 1;
-    idx++;
-
-    typeLine(line, isLast, () => {
-      if (!isLast) setTimeout(next, LINE_PAUSE);
+  groups.forEach(selector => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      element.style.setProperty('--reveal-delay', selector === 'main section > h2' ? '0ms' : `${index % 4 * 55}ms`);
+      element.classList.add('reveal');
+      observer.observe(element);
     });
-  }
-
-  setTimeout(next, START_PAUSE);
+  });
 })();
-
 
 /* ============================================================
    INTERACTIVE GRID

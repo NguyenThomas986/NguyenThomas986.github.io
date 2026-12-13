@@ -11,53 +11,48 @@
   const history = [];
   let historyPosition = 0;
 
-  const commands = [
-    'help',
-    'about',
-    'skills',
-    'projects',
-    'experience',
-    'education',
-    'contact',
-    'portfolio',
-    'resume',
-    'github',
-    'linkedin',
-    'clear'
-  ];
+  const read = (root, selector) => root.querySelector(selector).textContent.trim();
+  const list = (root, selector) => Array.from(
+    root.querySelectorAll(selector), element => element.textContent.trim()
+  );
+
+  const homerun = document.getElementById('homerun');
 
   const lines = {
-help: `AVAILABLE COMMANDS
+    help: () => 'AVAILABLE COMMANDS\n\n' + commands.join(', ') +
+      '\n\nTip: use ↑ / ↓ for history and Tab to autocomplete.',
 
-about, skills, projects, experience, education, contact, portfolio, resume, github, linkedin, clear
+    about: () => list(document, '#about .about-text p').join('\n\n'),
 
-Tip: use ↑ / ↓ for history and Tab to autocomplete.`,
+    experience: () => Array.from(document.querySelectorAll('.experience-entry'), entry =>
+      [read(entry, 'h3'), read(entry, '.entry-meta'),
+        ...list(entry, '.experience-details li').map(detail => '• ' + detail)].join('\n')
+    ).join('\n\n'),
 
-    about: `Computer Science student at Washington State University.
-Undergraduate researcher building HomeRun, a csRNA-seq analysis pipeline.
-VICEROY CySER Scholar interested in secure systems and software engineering.`,
+    research: 'Duttke Lab · Washington State University\n' +
+      'My research focuses on reproducible csRNA-seq analysis with HOMERun. I presented at the 2026 WSU College of Veterinary Medicine Research Symposium. A manuscript is in preparation.\n\nType "homerun" for the project details.',
 
-    skills: `Languages: Python, C/C++, JavaScript, TypeScript, SQL, Bash
-Frameworks: FastAPI, React, Next.js, PostgreSQL
-Tools: Linux, Git, Docker, SLURM, HPC
-Interests: Cybersecurity, software engineering, bioinformatics`,
+    certifications: () => Array.from(document.querySelectorAll('.credential'), credential =>
+      read(credential, 'h3') + ' — ' + read(credential, '.entry-meta')
+    ).join('\n'),
 
-  projects: `FEATURED PROJECTS
+    education: 'Washington State University\nThird-year Computer Science student · Mathematics minor\n' +
+      'Expected graduation: 2028\nVICEROY CySER Scholar',
 
-AI Learning Management System — AI-powered learning platform
-PostScript Interpreter — Custom language interpreter
-Spreadsheet Application — Spreadsheet software
-Cascade Crust — Website and catering system
-Personal Portfolio — Interactive personal website
+    homerun: () => [
+      read(homerun, 'h3') + ' — ' + read(homerun, '.project-date'),
+      ...list(homerun, '.project-desc'),
+      list(homerun, '.stack-chip').join(', '),
+      ...Array.from(homerun.querySelectorAll('.featured-links a'), link =>
+        link.textContent.trim() + ': ' + link.href)
+    ].join('\n\n'),
 
-More information about my projects can be found in the Projects section below.`,
+    projects: () => 'PROJECTS\n\n' + list(document, '#projects .project-title').join('\n') +
+      '\n\nType "homerun" for the featured research project.',
 
-    experience: `Duttke Lab — Undergraduate Research Assistant
-ESTEEMED MIRA — Python Instructor`,
-
-    education: `Washington State University — Computer Science, Mathematics minor
-    GPA: 3.40
-VICEROY CySER Scholar`,
+    skills: () => Array.from(document.querySelectorAll('.skills-group'), group =>
+      read(group, 'h3') + ': ' + list(group, '.tag').join(', ')
+    ).join('\n\n'),
 
     contact: `GitHub: github.com/NguyenThomas986
 LinkedIn: linkedin.com/in/thomasmnguyen
@@ -68,6 +63,8 @@ Email: nguyenthomas986@gmail.com`,
     github: 'Opening GitHub in a new tab…',
     linkedin: 'Opening LinkedIn in a new tab…'
   };
+
+  const commands = [...Object.keys(lines), 'clear'];
 
   // Only the portfolio command automatically scrolls.
   const routes = {
@@ -133,7 +130,8 @@ Email: nguyenthomas986@gmail.com`,
     }
 
     // Display command output
-    output(lines[command]);
+    const response = lines[command];
+    output(typeof response === 'function' ? response() : response);
 
     // Navigate only for commands with routes
     if (routes[command]) {
